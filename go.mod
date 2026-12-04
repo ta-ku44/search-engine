@@ -1,0 +1,16 @@
+module github.com/ta-ku44/search-engine
+
+go 1.26.10
+
+require (
+	github.com/danielgtaylor/huma/v2 v2.41.0
+	github.com/go-chi/chi/v5 v5.5.0
+)
+
+require (
+	github.com/fxamacker/cbor/v2 v2.10.0 // indirect
+	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+	github.com/spf13/cobra v1.10.2 // indirect
+	github.com/spf13/pflag v1.1.0 // indirect
+	github.com/x448/float16 v0.8.4 // indirect
+)
