@@ -8,7 +8,6 @@ import (
 	"github.com/danielgtaylor/huma/v2/adapters/humachi"
 	"github.com/danielgtaylor/huma/v2/humacli"
 	"github.com/go-chi/chi/v5"
-	"github.com/ta-ku44/search-engine/internal/handler"
 
 	_ "github.com/danielgtaylor/huma/v2/formats/cbor"
 )
@@ -22,7 +21,8 @@ func main() {
 		router := chi.NewMux()
 		api := humachi.New(router, huma.DefaultConfig("My API", "1.0.0"))
 
-		handler.AddRoutes(api)
+		_ = api // TODO: 検索APIのハンドラができたらルートを登録する
+		// handler.AddRoutes(api)
 
 		hooks.OnStart(func() {
 			fmt.Printf("Starting server on port %d...\n", options.Port)
