@@ -19,13 +19,13 @@ type Options struct {
 func main() {
 	cli := humacli.New(func(hooks humacli.Hooks, options *Options) {
 		router := chi.NewMux()
-		api := humachi.New(router, huma.DefaultConfig("My API", "1.0.0"))
+		api := humachi.New(router, huma.DefaultConfig("Search Gateway API", "1.0.0"))
 
 		_ = api // TODO: 検索APIのハンドラができたらルートを登録する
 		// handler.AddRoutes(api)
 
 		hooks.OnStart(func() {
-			fmt.Printf("Starting server on port %d...\n", options.Port)
+			fmt.Printf("Starting gateway on port %d...\n", options.Port)
 			http.ListenAndServe(fmt.Sprintf(":%d", options.Port), router)
 		})
 	})

@@ -2,17 +2,18 @@
 // versions:
 //   sqlc v1.31.1
 
-package postgres
+package store
 
 import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
-type Document struct {
+type Page struct {
 	ID          int64
 	Url         string
 	Title       string
 	Body        string
 	ContentHash string
 	FetchedAt   pgtype.Timestamptz
+	Seq         int64
 }

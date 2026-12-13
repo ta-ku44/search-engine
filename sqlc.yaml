@@ -2,10 +2,10 @@ version: "2"
 sql:
   - engine: "postgresql"
     schema: "data/sql/migrations"
-    queries: "data/sql/queries/document"
+    queries: "data/sql/queries"
     gen:
       go:
-        package: "postgres"
-        out: "internal/document/postgres"
+        package: "store"
+        out: "internal/crawler/store"
         sql_package: "pgx/v5"
         omit_unused_structs: true
