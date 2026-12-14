@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package search_engine.crawler.v1;
+
+message StreamPagesRequest {
+  int64 after_seq = 1;
+}
+
+message StreamPagesResponse {
+  Page page = 1;
+}
+
+message Page {
+  int64 id = 1;
+  string url = 2;
+  string title = 3;
+  string body = 4;
+  int64 seq = 5;
+}
+
+service CrawlerService {
+  rpc StreamPages(StreamPagesRequest) returns (stream StreamPagesResponse);
+}
