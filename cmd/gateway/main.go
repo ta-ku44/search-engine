@@ -4,6 +4,11 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/ta-ku44/search-engine/gen/search_engine/searcher/v1/searcherv1connect"
+	"github.com/ta-ku44/search-engine/internal/gateway"
+
+	"connectrpc.com/connect/v2"
+	"connectrpc.com/connect/v2/connecthttp"
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humachi"
 	"github.com/danielgtaylor/huma/v2/humacli"
@@ -17,12 +22,23 @@ type Options struct {
 }
 
 func main() {
+	client := searcherv1connect.NewSearcherServiceClient(
+		connect.NewClient(
+			connecthttp.NewTransport(
+				http.DefaultClient,
+				"http://localhost:8083",
+				connecthttp.WithGRPC(),
+			),
+		),
+	)
+
 	cli := humacli.New(func(hooks humacli.Hooks, options *Options) {
 		router := chi.NewMux()
-		api := humachi.New(router, huma.DefaultConfig("Search Gateway API", "1.0.0"))
+		config := huma.DefaultConfig("Search Gateway API", "1.0.0")
+		config.DocsRenderer = huma.DocsRendererScalar
+		api := humachi.New(router, config)
 
-		_ = api // TODO: 検索APIのハンドラができたらルートを登録する
-		// handler.AddRoutes(api)
+		gateway.AddRoutes(api, gateway.Deps{Searcher: client})
 
 		hooks.OnStart(func() {
 			fmt.Printf("Starting gateway on port %d...\n", options.Port)
